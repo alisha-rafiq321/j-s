@@ -1,0 +1,2773 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JSONTECH — Premium IT Solutions | Bahrain</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+      rel="stylesheet"
+    />
+    <style>
+      /* ───────────────────────────────────
+   ROOT
+─────────────────────────────────── */
+      :root {
+        --g: #3b82f6;
+        --g2: #60a5fa;
+        --g3: #1d4ed8;
+        --glow: rgba(59, 130, 246, 0.16);
+        --d1: #07070a;
+        --d2: #0d0d12;
+        --d3: #131319;
+        --d4: #1a1a23;
+        --d5: #21212d;
+        --t1: #edebe5;
+        --t2: #a09e99;
+        --t3: #5e5e6e;
+        --br: rgba(59, 130, 246, 0.13);
+        --brh: rgba(59, 130, 246, 0.4);
+        --r: 14px;
+      }
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-size: 15px;
+        line-height: 1.75;
+        background: var(--d1);
+        color: var(--t1);
+        overflow-x: hidden;
+        cursor: none;
+      }
+      img {
+        display: block;
+        max-width: 100%;
+      }
+      a {
+        text-decoration: none;
+      }
+      ::-webkit-scrollbar {
+        width: 3px;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: var(--g);
+        border-radius: 2px;
+      }
+
+      /* ── CURSOR ── */
+      #dot {
+        position: fixed;
+        width: 8px;
+        height: 8px;
+        background: var(--g);
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: 9999;
+        transform: translate(-50%, -50%);
+        transition: transform 0.1s;
+      }
+      #ring {
+        position: fixed;
+        width: 30px;
+        height: 30px;
+        border: 1.5px solid var(--g);
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: 9998;
+        transform: translate(-50%, -50%);
+        opacity: 0.4;
+        transition: left 0.12s, top 0.12s, opacity 0.2s;
+      }
+
+      /* ───────────────────────────────────
+   NAVBAR — SLIM & MODERN
+─────────────────────────────────── */
+      #nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        z-index: 800;
+        transition: all 0.35s;
+      }
+      #nav .bar {
+        display: flex;
+        align-items: center;
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 12px 40px;
+        transition: all 0.35s;
+      }
+      #nav.stuck .bar {
+        padding: 10px 40px;
+        background: rgba(7, 7, 10, 0.95);
+        backdrop-filter: blur(24px);
+        border-bottom: 1px solid var(--br);
+      }
+
+      /* Logo */
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-shrink: 0;
+      }
+      .logo img {
+        height: 120px;
+        width: auto;
+        object-fit: contain;
+        transition: all 0.3s ease;
+      }
+      #nav.stuck .logo img {
+        height: 90px;
+      }
+      .logo-box {
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
+        background: linear-gradient(135deg, var(--g2), var(--g3));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: "Outfit", sans-serif;
+        font-weight: 900;
+        font-size: 14px;
+        color: #fff;
+        box-shadow: 0 4px 16px rgba(59, 130, 246, 0.3);
+        flex-shrink: 0;
+      }
+      .logo-name {
+        font-family: "Outfit", sans-serif;
+        font-weight: 800;
+        font-size: 20px;
+        color: var(--t1);
+        letter-spacing: -0.3px;
+      }
+      .logo-name em {
+        color: var(--g);
+        font-style: normal;
+      }
+
+      /* Desktop nav links */
+      .nav-menu {
+        display: flex;
+        align-items: center;
+        gap: 2px;
+        margin-left: auto;
+      }
+      .nav-menu a {
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--t2);
+        padding: 7px 14px;
+        border-radius: 7px;
+        letter-spacing: 0.4px;
+        transition: color 0.2s, background 0.2s;
+      }
+      .nav-menu a:hover,
+      .nav-menu a.cur {
+        color: var(--g);
+        background: var(--glow);
+      }
+      .nav-btn {
+        margin-left: 10px;
+        background: linear-gradient(135deg, var(--g2), var(--g3));
+        color: #fff !important;
+        font-family: "Outfit", sans-serif;
+        font-weight: 700;
+        font-size: 12.5px;
+        letter-spacing: 0.3px;
+        padding: 9px 22px;
+        border-radius: 8px;
+        box-shadow: 0 4px 18px rgba(59, 130, 246, 0.28);
+        transition: opacity 0.2s, transform 0.2s;
+      }
+      .nav-btn:hover {
+        opacity: 0.85;
+        transform: translateY(-1px);
+      }
+
+      /* Hamburger */
+      .burger {
+        display: none;
+        flex-direction: column;
+        gap: 5px;
+        cursor: pointer;
+        margin-left: auto;
+        border: none;
+        background: none;
+        padding: 4px;
+      }
+      .burger span {
+        display: block;
+        width: 22px;
+        height: 2px;
+        background: var(--g);
+        border-radius: 2px;
+        transition: all 0.28s;
+      }
+      .burger.open span:nth-child(1) {
+        transform: translateY(7px) rotate(45deg);
+      }
+      .burger.open span:nth-child(2) {
+        opacity: 0;
+      }
+      .burger.open span:nth-child(3) {
+        transform: translateY(-7px) rotate(-45deg);
+      }
+
+      /* Mobile dropdown */
+      .mob-nav {
+        display: none;
+        flex-direction: column;
+        gap: 2px;
+        background: var(--d3);
+        border-top: 1px solid var(--br);
+        padding: 12px 22px 18px;
+      }
+      .mob-nav.open {
+        display: flex;
+      }
+      .mob-nav a {
+        font-size: 15px;
+        font-weight: 500;
+        color: var(--t2);
+        padding: 10px 12px;
+        border-radius: 7px;
+        transition: color 0.2s, background 0.2s;
+      }
+      .mob-nav a:hover {
+        color: var(--g);
+        background: var(--glow);
+      }
+      .mob-nav .mob-btn {
+        background: linear-gradient(135deg, var(--g2), var(--g3));
+        color: #fff !important;
+        font-family: "Outfit", sans-serif;
+        font-weight: 700;
+        text-align: center;
+        margin-top: 6px;
+        border-radius: 8px;
+      }
+
+      @media (max-width: 880px) {
+        .nav-menu {
+          display: none;
+        }
+        .burger {
+          display: flex;
+        }
+        .bar {
+          padding: 12px 20px !important;
+        }
+        .logo img {
+          height: 70px;
+        }
+        #nav.stuck .logo img {
+          height: 55px;
+        }
+      }
+
+      /* ───────────────────────────────────
+   HERO — FULL SCREEN CAROUSEL
+─────────────────────────────────── */
+      #hero {
+        position: relative;
+        width: 100%;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+      }
+
+      /* Slides */
+      .hs {
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+        z-index: 0;
+        transition: opacity 1.4s ease;
+      }
+      .hs.on {
+        opacity: 1;
+        z-index: 1;
+      }
+      .hs img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transform: scale(1.06);
+        transition: transform 8s ease;
+      }
+      .hs.on img {
+        transform: scale(1);
+      }
+      .hs::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          108deg,
+          rgba(7, 7, 10, 0.92) 30%,
+          rgba(7, 7, 10, 0.55) 65%,
+          rgba(7, 7, 10, 0.2) 100%
+        );
+      }
+
+      /* Grid lines overlay */
+      .h-grid {
+        position: absolute;
+        inset: 0;
+        z-index: 2;
+        pointer-events: none;
+        background-image: linear-gradient(
+            rgba(59, 130, 246, 0.028) 1px,
+            transparent 1px
+          ),
+          linear-gradient(90deg, rgba(59, 130, 246, 0.028) 1px, transparent 1px);
+        background-size: 60px 60px;
+        animation: gridScroll 30s linear infinite;
+      }
+      @keyframes gridScroll {
+        to {
+          background-position: 60px 60px;
+        }
+      }
+
+      /* Glow */
+      .h-orb {
+        position: absolute;
+        top: 5%;
+        right: 3%;
+        width: 560px;
+        height: 560px;
+        background: radial-gradient(
+          circle,
+          rgba(59, 130, 246, 0.11) 0%,
+          transparent 65%
+        );
+        border-radius: 50%;
+        z-index: 2;
+        animation: orb 6s ease-in-out infinite;
+        pointer-events: none;
+      }
+      @keyframes orb {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.09);
+          opacity: 0.75;
+        }
+      }
+
+      /* Content */
+      .h-content {
+        position: relative;
+        z-index: 5;
+        display: flex;
+        align-items: center;
+        flex: 1;
+        padding: 140px 0 100px;
+      }
+      .h-eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 3.5px;
+        text-transform: uppercase;
+        color: var(--g);
+        margin-bottom: 20px;
+      }
+      .h-eyebrow::before {
+        content: "";
+        width: 26px;
+        height: 1.5px;
+        background: var(--g);
+      }
+
+      .h-title {
+        font-family: "Outfit", sans-serif;
+        font-size: clamp(42px, 6.8vw, 88px);
+        font-weight: 900;
+        line-height: 1.02;
+        letter-spacing: -2.5px;
+        color: var(--t1);
+        margin-bottom: 20px;
+      }
+      .h-title .gc {
+        color: var(--g);
+      }
+      .h-title .go {
+        -webkit-text-stroke: 2px var(--t1);
+        color: transparent;
+      }
+
+      .h-sub {
+        font-size: 16.5px;
+        line-height: 1.82;
+        color: var(--t2);
+        max-width: 510px;
+        margin-bottom: 40px;
+        font-weight: 400;
+      }
+      .h-btns {
+        display: flex;
+        gap: 13px;
+        flex-wrap: wrap;
+      }
+
+      /* Primary button */
+      .btn-p {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: linear-gradient(135deg, var(--g2), var(--g3));
+        color: #fff;
+        font-family: "Outfit", sans-serif;
+        font-weight: 700;
+        font-size: 13px;
+        letter-spacing: 0.3px;
+        padding: 13px 30px;
+        border-radius: 8px;
+        border: none;
+        box-shadow: 0 8px 28px rgba(59, 130, 246, 0.26);
+        transition: all 0.3s;
+      }
+      .btn-p:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 14px 38px rgba(59, 130, 246, 0.42);
+        color: #fff;
+      }
+
+      /* Secondary button */
+      .btn-s {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: transparent;
+        border: 1.5px solid rgba(59, 130, 246, 0.35);
+        color: var(--t1);
+        font-family: "Outfit", sans-serif;
+        font-weight: 700;
+        font-size: 13px;
+        letter-spacing: 0.3px;
+        padding: 13px 30px;
+        border-radius: 8px;
+        transition: all 0.3s;
+      }
+      .btn-s:hover {
+        border-color: var(--g);
+        color: var(--g);
+        transform: translateY(-2px);
+      }
+
+      /* Progress */
+      .h-bar {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        height: 3px;
+        background: var(--g);
+        z-index: 7;
+        width: 0;
+        transition: width 0.1s linear;
+      }
+
+      /* Slide counter */
+      .h-count {
+        position: absolute;
+        right: 44px;
+        top: 50%;
+        transform: translateY(-50%);
+        z-index: 6;
+        text-align: center;
+      }
+      .h-count .big {
+        font-family: "Outfit", sans-serif;
+        font-size: 56px;
+        font-weight: 900;
+        color: var(--g);
+        line-height: 1;
+        letter-spacing: -3px;
+      }
+      .h-count .sep {
+        width: 1px;
+        height: 44px;
+        background: var(--br);
+        margin: 7px auto;
+      }
+      .h-count .sm {
+        font-size: 12px;
+        color: var(--t3);
+      }
+
+      /* Dots */
+      .h-dots {
+        position: absolute;
+        bottom: 52px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 6;
+        display: flex;
+        gap: 7px;
+      }
+      .hdot {
+        width: 6px;
+        height: 6px;
+        border-radius: 3px;
+        background: rgba(59, 130, 246, 0.28);
+        cursor: pointer;
+        transition: all 0.38s;
+      }
+      .hdot.on {
+        width: 28px;
+        background: var(--g);
+      }
+
+      /* Arrows */
+      .harr {
+        position: absolute;
+        z-index: 6;
+        bottom: 40px;
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        border: 1.5px solid rgba(59, 130, 246, 0.28);
+        background: rgba(7, 7, 10, 0.45);
+        backdrop-filter: blur(8px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--t2);
+        font-size: 19px;
+        cursor: pointer;
+        transition: all 0.28s;
+      }
+      .harr:hover {
+        border-color: var(--g);
+        color: var(--g);
+      }
+      #hPrev {
+        right: 108px;
+      }
+      #hNext {
+        right: 44px;
+      }
+
+      /* Text reveal */
+      .fade-up {
+        opacity: 0;
+        transform: translateY(22px);
+        transition: opacity 0.6s ease, transform 0.6s ease;
+      }
+      .fade-up.show {
+        opacity: 1;
+        transform: none;
+      }
+      .fade-up:nth-child(2) {
+        transition-delay: 0.1s;
+      }
+      .fade-up:nth-child(3) {
+        transition-delay: 0.22s;
+      }
+      .fade-up:nth-child(4) {
+        transition-delay: 0.34s;
+      }
+
+      /* ───────────────────────────────────
+   MARQUEE
+─────────────────────────────────── */
+      .mq-wrap {
+        background: linear-gradient(90deg, var(--g3), var(--g), var(--g3));
+        padding: 11px 0;
+        overflow: hidden;
+      }
+      .mq-track {
+        display: flex;
+        gap: 50px;
+        width: max-content;
+        animation: mq 26s linear infinite;
+      }
+      @keyframes mq {
+        from {
+          transform: translateX(0);
+        }
+        to {
+          transform: translateX(-50%);
+        }
+      }
+      .mq-item {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        font-family: "Outfit", sans-serif;
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 2.5px;
+        color: #fff;
+        white-space: nowrap;
+      }
+      .mq-dot {
+        width: 4px;
+        height: 4px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.22);
+      }
+
+      /* ───────────────────────────────────
+   SECTIONS COMMON
+─────────────────────────────────── */
+      .sec {
+        padding: 108px 0;
+      }
+      .sec-sm {
+        padding: 78px 0;
+      }
+      .tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        font-size: 10.5px;
+        font-weight: 700;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        color: var(--g);
+        margin-bottom: 14px;
+      }
+      .tag::before {
+        content: "";
+        width: 18px;
+        height: 1.5px;
+        background: var(--g);
+      }
+      .h2 {
+        font-family: "Outfit", sans-serif;
+        font-size: clamp(30px, 4vw, 52px);
+        font-weight: 800;
+        letter-spacing: -1.5px;
+        color: var(--t1);
+        line-height: 1.08;
+        margin-bottom: 14px;
+      }
+      .h2 span {
+        color: var(--g);
+      }
+      .lead {
+        font-size: 15.5px;
+        line-height: 1.88;
+        color: var(--t2);
+      }
+
+      /* ───────────────────────────────────
+   ABOUT
+─────────────────────────────────── */
+      #about {
+        background: var(--d2);
+        position: relative;
+        overflow: hidden;
+      }
+      #about::after {
+        content: "ABOUT";
+        position: absolute;
+        right: -60px;
+        top: 50%;
+        transform: translateY(-50%);
+        font-family: "Outfit", sans-serif;
+        font-size: 200px;
+        font-weight: 900;
+        color: rgba(255, 255, 255, 0.018);
+        letter-spacing: -8px;
+        pointer-events: none;
+        white-space: nowrap;
+      }
+
+      .img-wrap {
+        position: relative;
+        border-radius: var(--r);
+        background: linear-gradient(
+          140deg,
+          var(--g),
+          transparent 55%,
+          var(--g3)
+        );
+        padding: 2px;
+      }
+      .img-wrap .inner {
+        border-radius: 12px;
+        overflow: hidden;
+        height: 500px;
+      }
+      .img-wrap .inner img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .yr-pill {
+        position: absolute;
+        bottom: -16px;
+        right: -16px;
+        width: 130px;
+        height: 130px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--g2), var(--g3));
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 10px 36px rgba(59, 130, 246, 0.42);
+        font-family: "Outfit", sans-serif;
+      }
+      .yr-pill .n {
+        font-size: 38px;
+        font-weight: 900;
+        color: #fff;
+        line-height: 1;
+      }
+      .yr-pill .l {
+        font-size: 9px;
+        font-weight: 700;
+        color: #fff;
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        text-align: center;
+      }
+
+      .fc {
+        display: flex;
+        gap: 13px;
+        align-items: flex-start;
+        padding: 18px 20px;
+        border-radius: 10px;
+        background: var(--d3);
+        border: 1px solid var(--br);
+        transition: border-color 0.28s, box-shadow 0.28s;
+        margin-bottom: 14px;
+      }
+      .fc:hover {
+        border-color: var(--brh);
+        box-shadow: 0 4px 24px rgba(59, 130, 246, 0.06);
+      }
+      .fc-i {
+        width: 40px;
+        height: 40px;
+        border-radius: 8px;
+        flex-shrink: 0;
+        background: rgba(59, 130, 246, 0.08);
+        border: 1px solid var(--br);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--g);
+        font-size: 17px;
+      }
+      .fc h5 {
+        font-family: "Outfit", sans-serif;
+        font-size: 14.5px;
+        font-weight: 700;
+        margin-bottom: 3px;
+        color: var(--t1);
+      }
+      .fc p {
+        font-size: 13px;
+        color: var(--t2);
+        margin: 0;
+        line-height: 1.65;
+      }
+
+      /* ───────────────────────────────────
+   SERVICES — BLUE IMAGE CAROUSEL
+─────────────────────────────────── */
+      #services {
+        background: var(--d1);
+      }
+
+      .stabs {
+        display: flex;
+        gap: 7px;
+        flex-wrap: wrap;
+        margin-bottom: 18px;
+      }
+      .stab {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        padding: 9px 16px;
+        border-radius: 8px;
+        background: var(--d3);
+        border: 1px solid var(--br);
+        font-family: "Outfit", sans-serif;
+        font-size: 12.5px;
+        font-weight: 700;
+        color: var(--t2);
+        cursor: pointer;
+        transition: all 0.25s;
+        white-space: nowrap;
+      }
+      .stab i {
+        color: var(--g);
+        font-size: 14px;
+      }
+      .stab.on,
+      .stab:hover {
+        border-color: var(--g);
+        color: var(--g);
+        background: var(--glow);
+      }
+
+      .srv-outer {
+        overflow: hidden;
+        border-radius: var(--r);
+      }
+      .srv-track {
+        display: flex;
+        transition: transform 0.58s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      }
+
+      .sc {
+        flex: 0 0 100%;
+        position: relative;
+        min-height: 480px;
+        border-radius: var(--r);
+        overflow: hidden;
+      }
+      .sc img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        min-height: 480px;
+        transition: transform 0.5s;
+      }
+      .sc:hover img {
+        transform: scale(1.03);
+      }
+
+      /* BLUE warm overlay */
+      .sc::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          108deg,
+          rgba(2, 13, 28, 0.97) 0%,
+          rgba(1, 15, 24, 0.93) 38%,
+          rgba(59, 130, 246, 0.1) 75%,
+          rgba(59, 130, 246, 0.03) 100%
+        );
+      }
+      /* Blue left accent bar */
+      .sc::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: 4px;
+        background: linear-gradient(180deg, var(--g2), var(--g3));
+        z-index: 3;
+        border-radius: 4px 0 0 4px;
+      }
+
+      .sc-body {
+        position: absolute;
+        inset: 0;
+        z-index: 4;
+        display: flex;
+        align-items: center;
+        padding: 56px 60px;
+      }
+      .sc-num {
+        font-family: "Outfit", sans-serif;
+        font-size: 82px;
+        font-weight: 900;
+        color: rgba(59, 130, 246, 0.09);
+        line-height: 1;
+        letter-spacing: -5px;
+        margin-bottom: 4px;
+      }
+      .sc-icon {
+        width: 56px;
+        height: 56px;
+        border-radius: 11px;
+        background: rgba(59, 130, 246, 0.13);
+        border: 1.5px solid rgba(59, 130, 246, 0.45);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 26px;
+        color: var(--g);
+        margin-bottom: 20px;
+        box-shadow: 0 0 22px rgba(59, 130, 246, 0.15);
+      }
+      .sc-body h3 {
+        font-family: "Outfit", sans-serif;
+        font-size: clamp(26px, 3.8vw, 44px);
+        font-weight: 800;
+        letter-spacing: -1.5px;
+        color: var(--t1);
+        margin-bottom: 13px;
+      }
+      .sc-body h3 span {
+        color: var(--g);
+      }
+      .sc-body p {
+        font-size: 15.5px;
+        line-height: 1.82;
+        color: rgba(237, 235, 229, 0.72);
+        max-width: 450px;
+        margin-bottom: 24px;
+      }
+      .chips {
+        display: flex;
+        gap: 7px;
+        flex-wrap: wrap;
+        margin-bottom: 28px;
+      }
+      .chip {
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        padding: 5px 12px;
+        border-radius: 4px;
+        background: rgba(59, 130, 246, 0.1);
+        border: 1px solid rgba(59, 130, 246, 0.32);
+        color: var(--g);
+      }
+
+      /* Controls */
+      .ctrl-row {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin-top: 18px;
+        flex-wrap: wrap;
+      }
+      .cbtn {
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        border: 1.5px solid var(--br);
+        background: transparent;
+        color: var(--t2);
+        font-size: 18px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all 0.25s;
+      }
+      .cbtn:hover {
+        border-color: var(--g);
+        color: var(--g);
+        background: var(--glow);
+      }
+      .cdots {
+        display: flex;
+        gap: 6px;
+      }
+      .cdot {
+        width: 7px;
+        height: 7px;
+        border-radius: 4px;
+        background: rgba(59, 130, 246, 0.2);
+        cursor: pointer;
+        transition: all 0.32s;
+      }
+      .cdot.on {
+        width: 28px;
+        background: var(--g);
+      }
+
+      /* ───────────────────────────────────
+   STATS
+─────────────────────────────────── */
+      #stats {
+        background: var(--d2);
+        border-top: 1px solid var(--br);
+        border-bottom: 1px solid var(--br);
+        position: relative;
+        overflow: hidden;
+      }
+      #stats::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(
+          ellipse at center,
+          rgba(59, 130, 246, 0.05) 0%,
+          transparent 65%
+        );
+      }
+      .st-box {
+        text-align: center;
+        padding: 20px 14px;
+        position: relative;
+      }
+      .st-box:not(:last-child)::after {
+        content: "";
+        position: absolute;
+        right: 0;
+        top: 22%;
+        bottom: 22%;
+        width: 1px;
+        background: var(--br);
+      }
+      .st-n {
+        font-family: "Outfit", sans-serif;
+        font-size: clamp(46px, 6.5vw, 74px);
+        font-weight: 900;
+        color: var(--g);
+        line-height: 1;
+        letter-spacing: -2.5px;
+      }
+      .st-bar {
+        width: 26px;
+        height: 2px;
+        background: linear-gradient(90deg, var(--g2), var(--g3));
+        margin: 10px auto;
+        border-radius: 1px;
+      }
+      .st-l {
+        font-size: 11.5px;
+        font-weight: 600;
+        color: var(--t2);
+        text-transform: uppercase;
+        letter-spacing: 2.5px;
+      }
+
+      /* ───────────────────────────────────
+   PORTFOLIO
+─────────────────────────────────── */
+      #portfolio {
+        background: var(--d3);
+      }
+      .port-outer {
+        border-radius: var(--r);
+        overflow: hidden;
+      }
+      .port-track {
+        display: flex;
+        transition: transform 0.62s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      }
+      .ps {
+        flex: 0 0 100%;
+        position: relative;
+        min-height: 500px;
+      }
+      .ps img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        min-height: 500px;
+      }
+      .ps::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          0deg,
+          rgba(7, 7, 10, 0.97) 0%,
+          rgba(7, 7, 10, 0.6) 52%,
+          rgba(7, 7, 10, 0.1) 100%
+        );
+      }
+      .port-info {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 3;
+        padding: 44px 50px;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        flex-wrap: wrap;
+        gap: 18px;
+      }
+      .p-tag {
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 2.5px;
+        text-transform: uppercase;
+        color: var(--g);
+        margin-bottom: 9px;
+      }
+      .p-title {
+        font-family: "Outfit", sans-serif;
+        font-size: clamp(24px, 4vw, 46px);
+        font-weight: 800;
+        letter-spacing: -1.5px;
+        color: var(--t1);
+        margin-bottom: 9px;
+      }
+      .p-desc {
+        font-size: 14px;
+        color: var(--t2);
+        max-width: 450px;
+        line-height: 1.72;
+      }
+      .p-btn {
+        width: 52px;
+        height: 52px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--g2), var(--g3));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+        font-size: 21px;
+        flex-shrink: 0;
+        box-shadow: 0 6px 22px rgba(59, 130, 246, 0.38);
+        transition: transform 0.28s;
+      }
+      .p-btn:hover {
+        transform: scale(1.1) rotate(42deg);
+        color: #fff;
+      }
+
+      .port-ctrl {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-top: 18px;
+        flex-wrap: wrap;
+      }
+      .pfrac {
+        font-family: "Outfit", sans-serif;
+        font-size: 13.5px;
+        color: var(--t3);
+        margin-left: auto;
+      }
+      .pfrac b {
+        color: var(--g);
+      }
+
+      .pthumbs {
+        display: flex;
+        gap: 9px;
+        margin-top: 12px;
+        overflow-x: auto;
+        padding-bottom: 3px;
+      }
+      .pthumbs::-webkit-scrollbar {
+        height: 3px;
+      }
+      .pthumb {
+        flex: 0 0 105px;
+        height: 64px;
+        border-radius: 6px;
+        overflow: hidden;
+        border: 2px solid transparent;
+        cursor: pointer;
+        transition: all 0.28s;
+        opacity: 0.4;
+      }
+      .pthumb.on {
+        border-color: var(--g);
+        opacity: 1;
+      }
+      .pthumb:hover {
+        opacity: 0.78;
+      }
+      .pthumb img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      /* ───────────────────────────────────
+   TESTIMONIALS
+─────────────────────────────────── */
+      #testimonials {
+        background: var(--d2);
+      }
+      .tov {
+        overflow: hidden;
+      }
+      .ttrack {
+        display: flex;
+        gap: 20px;
+        transition: transform 0.52s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      }
+      .tc {
+        flex: 0 0 calc(33.33% - 14px);
+        min-width: calc(33.33% - 14px);
+        background: var(--d3);
+        border: 1px solid var(--br);
+        border-radius: 12px;
+        padding: 32px;
+        transition: border-color 0.28s;
+      }
+      .tc:hover {
+        border-color: var(--brh);
+      }
+      .tq {
+        font-size: 42px;
+        color: var(--g);
+        line-height: 1;
+        margin-bottom: 12px;
+        font-family: Georgia, serif;
+      }
+      .ts {
+        color: var(--g);
+        font-size: 13px;
+        letter-spacing: 2px;
+        margin-bottom: 12px;
+      }
+      .tt {
+        font-size: 14.5px;
+        line-height: 1.82;
+        color: var(--t2);
+        margin-bottom: 22px;
+        font-style: italic;
+      }
+      .ta {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .tav {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        flex-shrink: 0;
+        background: linear-gradient(135deg, var(--g2), var(--g3));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: "Outfit", sans-serif;
+        font-weight: 800;
+        font-size: 15px;
+        color: #fff;
+      }
+      .tn {
+        font-family: "Outfit", sans-serif;
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--t1);
+        margin-bottom: 2px;
+      }
+      .tr {
+        font-size: 12px;
+        color: var(--t3);
+      }
+
+      /* ───────────────────────────────────
+   CTA
+─────────────────────────────────── */
+      #cta {
+        background: var(--d1);
+        padding: 100px 0;
+        position: relative;
+        overflow: hidden;
+      }
+      #cta::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(
+            ellipse at 20% 50%,
+            rgba(59, 130, 246, 0.07) 0%,
+            transparent 52%
+          ),
+          radial-gradient(
+            ellipse at 80% 50%,
+            rgba(59, 130, 246, 0.05) 0%,
+            transparent 52%
+          );
+      }
+      .cta-box {
+        border-radius: 18px;
+        padding: 76px 60px;
+        text-align: center;
+        background: var(--d3);
+        border: 1px solid var(--br);
+        position: relative;
+        overflow: hidden;
+      }
+      .cta-box::before {
+        content: "";
+        position: absolute;
+        inset: -1px;
+        border-radius: 19px;
+        background: linear-gradient(
+          135deg,
+          rgba(59, 130, 246, 0.3),
+          transparent 40%,
+          rgba(59, 130, 246, 0.12)
+        );
+        z-index: 0;
+      }
+      .cta-box > * {
+        position: relative;
+        z-index: 1;
+      }
+      .cta-h {
+        font-family: "Outfit", sans-serif;
+        font-size: clamp(28px, 5vw, 60px);
+        font-weight: 900;
+        letter-spacing: -2.5px;
+        margin-bottom: 16px;
+        color: var(--t1);
+      }
+      .cta-h span {
+        color: var(--g);
+      }
+      .cta-p {
+        font-size: 16px;
+        color: var(--t2);
+        margin-bottom: 42px;
+        max-width: 520px;
+        margin-inline: auto;
+      }
+      .cta-note {
+        font-size: 12.5px;
+        color: var(--t3);
+        margin-top: 18px;
+      }
+      .cta-note a {
+        color: var(--g);
+      }
+
+      /* ───────────────────────────────────
+   FOOTER
+─────────────────────────────────── */
+      footer {
+        background: var(--d2);
+        border-top: 1px solid var(--br);
+        padding: 76px 0 0;
+      }
+      /* Footer Logo Size */
+      footer .logo img {
+        height: 140px;
+        width: auto;
+      }
+      .f-desc {
+        font-size: 13.5px;
+        color: var(--t3);
+        line-height: 1.85;
+        margin: 16px 0 24px;
+      }
+      .fsoc {
+        display: flex;
+        gap: 7px;
+      }
+      .fsl {
+        width: 36px;
+        height: 36px;
+        border-radius: 7px;
+        border: 1px solid var(--br);
+        background: transparent;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--t3);
+        font-size: 15px;
+        transition: all 0.25s;
+      }
+      .fsl:hover {
+        border-color: var(--g);
+        color: var(--g);
+        background: var(--glow);
+      }
+      .fh {
+        font-family: "Outfit", sans-serif;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--t1);
+        margin-bottom: 20px;
+        padding-bottom: 11px;
+        border-bottom: 1px solid var(--br);
+      }
+      .fl {
+        list-style: none;
+        padding: 0;
+      }
+      .fl li {
+        margin-bottom: 10px;
+      }
+      .fl a {
+        font-size: 13.5px;
+        color: var(--t3);
+        transition: color 0.22s, padding-left 0.22s;
+      }
+      .fl a:hover {
+        color: var(--g);
+        padding-left: 4px;
+      }
+      .fcr {
+        display: flex;
+        align-items: flex-start;
+        gap: 11px;
+        margin-bottom: 15px;
+      }
+      .fci {
+        width: 34px;
+        height: 34px;
+        border-radius: 7px;
+        flex-shrink: 0;
+        background: rgba(59, 130, 246, 0.07);
+        border: 1px solid var(--br);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+        color: var(--g);
+      }
+      .fcr p {
+        font-size: 13px;
+        color: var(--t3);
+        margin: 0;
+        line-height: 1.65;
+      }
+      .fcr a {
+        color: var(--t3);
+        transition: color 0.2s;
+      }
+      .fcr a:hover {
+        color: var(--g);
+      }
+      .fbot {
+        border-top: 1px solid var(--br);
+        padding: 20px 0;
+        margin-top: 54px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .fbot p {
+        font-size: 12.5px;
+        color: var(--t3);
+        margin: 0;
+      }
+      .fbot span {
+        color: var(--g);
+      }
+
+      /* ───────────────────────────────────
+   REVEAL
+─────────────────────────────────── */
+      .rv {
+        opacity: 0;
+        transform: translateY(32px);
+        transition: opacity 0.65s ease, transform 0.65s ease;
+      }
+      .rvl {
+        opacity: 0;
+        transform: translateX(-32px);
+        transition: opacity 0.65s ease, transform 0.65s ease;
+      }
+      .rvr {
+        opacity: 0;
+        transform: translateX(32px);
+        transition: opacity 0.65s ease, transform 0.65s ease;
+      }
+      .rv.in,
+      .rvl.in,
+      .rvr.in {
+        opacity: 1;
+        transform: none;
+      }
+      .d1x {
+        transition-delay: 0.1s;
+      }
+      .d2x {
+        transition-delay: 0.2s;
+      }
+      .d3x {
+        transition-delay: 0.3s;
+      }
+
+      /* Back to top */
+      #btt {
+        position: fixed;
+        bottom: 24px;
+        right: 24px;
+        z-index: 600;
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--g2), var(--g3));
+        color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 19px;
+        cursor: pointer;
+        opacity: 0;
+        transform: translateY(12px);
+        transition: all 0.28s;
+        border: none;
+        box-shadow: 0 7px 20px rgba(59, 130, 246, 0.35);
+      }
+      #btt.show {
+        opacity: 1;
+        transform: none;
+      }
+      #btt:hover {
+        transform: translateY(-3px);
+      }
+
+      /* ── RESPONSIVE ── */
+      @media (max-width: 992px) {
+        .tc {
+          flex: 0 0 calc(50% - 10px);
+          min-width: calc(50% - 10px);
+        }
+        .h-count {
+          display: none;
+        }
+        #hPrev {
+          right: 72px;
+        }
+        #hNext {
+          right: 16px;
+        }
+        .sc-body {
+          padding: 36px 28px;
+        }
+        .port-info {
+          padding: 28px 22px;
+        }
+        .cta-box {
+          padding: 48px 28px;
+        }
+      }
+      @media (max-width: 768px) {
+        .sec {
+          padding: 70px 0;
+        }
+        .sec-sm {
+          padding: 58px 0;
+        }
+        .tc {
+          flex: 0 0 100%;
+          min-width: 100%;
+        }
+        .st-box:not(:last-child)::after {
+          display: none;
+        }
+        .yr-pill {
+          display: none;
+        }
+        .ps {
+          min-height: 400px;
+        }
+        .ps img {
+          min-height: 400px;
+        }
+        .sc {
+          min-height: 400px;
+        }
+        .sc img {
+          min-height: 400px;
+        }
+        .img-wrap .inner {
+          height: 360px;
+        }
+        .h-content {
+          padding: 120px 0 80px;
+        }
+      }
+      @media (max-width: 576px) {
+        .h-btns,
+        .cta-box .d-flex {
+          flex-direction: column;
+        }
+        .btn-p,
+        .btn-s {
+          width: 100%;
+          justify-content: center;
+        }
+      }
+      .logo {
+        margin-right: 30px !important;
+      }
+
+      .nav-menu {
+        margin-left: 30px !important;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="dot"></div>
+    <div id="ring"></div>
+
+    <!-- ══════════════════════════════════
+     NAVBAR
+══════════════════════════════════ -->
+    <nav id="nav">
+      <div class="bar">
+        <a class="logo" href="#">
+          <img src="logo2-removebg-preview.png" alt="" />
+        </a>
+        <div class="nav-menu">
+          <a href="#hero" class="cur">Home</a>
+          <a href="#about">About</a>
+          <a href="#services">Services</a>
+          <a href="#portfolio">Projects</a>
+          <a href="#testimonials">Clients</a>
+          <a href="#cta" class="nav-btn">Get Started</a>
+        </div>
+        <button class="burger" id="burg">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+      <div class="mob-nav" id="mobNav">
+        <a href="#hero">Home</a>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#portfolio">Projects</a>
+        <a href="#testimonials">Clients</a>
+        <a href="#cta" class="mob-btn">Get Started →</a>
+      </div>
+    </nav>
+
+    <!-- ══════════════════════════════════
+     HERO — FULL SCREEN CAROUSEL
+══════════════════════════════════ -->
+    <section id="hero">
+      <!-- Slide 1: Professional team meeting with laptops -->
+      <div class="hs on">
+        <img
+          src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1920&q=90"
+          alt="Team Collaboration"
+        />
+      </div>
+      <!-- Slide 2: Employee working on computer -->
+      <div class="hs">
+        <img
+          src="https://images.unsplash.com/photo-1571171637578-41bc2dd41cd2?w=1920&q=90"
+          alt="Developer at Computer"
+        />
+      </div>
+      <!-- Slide 3: Group of IT employees in office -->
+      <div class="hs">
+        <img
+          src="https://images.unsplash.com/photo-1531482615713-2afd69097998?w=1920&q=90"
+          alt="IT Team in Office"
+        />
+      </div>
+      <!-- Slide 4: Developer coding on multiple screens -->
+      <div class="hs">
+        <img
+          src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=1920&q=90"
+          alt="Coding on Computer"
+        />
+      </div>
+
+      <div class="h-grid"></div>
+      <div class="h-orb"></div>
+
+      <div class="h-content">
+        <div class="container">
+          <div class="row">
+            <div class="col-xl-7 col-lg-8">
+              <div class="h-eyebrow fade-up" id="hEye">
+                Premium IT Solutions — Manama, Bahrain
+              </div>
+              <h1 class="h-title fade-up" id="hTitle">
+                We Build <span class="gc">Digital</span><br /><span class="go"
+                  >Excellence</span
+                ><br />That Drives Results.
+              </h1>
+              <p class="h-sub fade-up" id="hSub">
+                JSONTECH delivers cutting-edge technology solutions crafted for
+                ambitious businesses across Bahrain and the GCC region — from
+                enterprise platforms to cloud infrastructure.
+              </p>
+              <div class="h-btns fade-up">
+                <a href="#services" class="btn-p"
+                  >Explore Services <i class="bi bi-arrow-right"></i
+                ></a>
+                <a href="#portfolio" class="btn-s"
+                  ><i class="bi bi-eye"></i> View Our Work</a
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="h-count">
+        <div class="big" id="hNum">01</div>
+        <div class="sep"></div>
+        <div class="sm">04</div>
+      </div>
+
+      <button class="harr" id="hPrev"><i class="bi bi-arrow-left"></i></button>
+      <button class="harr" id="hNext"><i class="bi bi-arrow-right"></i></button>
+
+      <div class="h-dots" id="hDotWrap">
+        <div class="hdot on" data-i="0"></div>
+        <div class="hdot" data-i="1"></div>
+        <div class="hdot" data-i="2"></div>
+        <div class="hdot" data-i="3"></div>
+      </div>
+
+      <div class="h-bar" id="hBar"></div>
+    </section>
+
+    <!-- MARQUEE -->
+    <div class="mq-wrap">
+      <div class="mq-track">
+        <div class="mq-item">
+          <span>Web Development</span>
+          <div class="mq-dot"></div>
+        </div>
+        <div class="mq-item">
+          <span>Mobile Applications</span>
+          <div class="mq-dot"></div>
+        </div>
+        <div class="mq-item">
+          <span>Cloud Solutions</span>
+          <div class="mq-dot"></div>
+        </div>
+        <div class="mq-item">
+          <span>UI/UX Design</span>
+          <div class="mq-dot"></div>
+        </div>
+        <div class="mq-item">
+          <span>Digital Marketing</span>
+          <div class="mq-dot"></div>
+        </div>
+        <div class="mq-item">
+          <span>IT Consulting</span>
+          <div class="mq-dot"></div>
+        </div>
+        <div class="mq-item">
+          <span>Cybersecurity</span>
+          <div class="mq-dot"></div>
+        </div>
+        <div class="mq-item">
+          <span>Data Analytics</span>
+          <div class="mq-dot"></div>
+        </div>
+        <div class="mq-item">
+          <span>Web Development</span>
+          <div class="mq-dot"></div>
+        </div>
+        <div class="mq-item">
+          <span>Mobile Applications</span>
+          <div class="mq-dot"></div>
+        </div>
+        <div class="mq-item">
+          <span>Cloud Solutions</span>
+          <div class="mq-dot"></div>
+        </div>
+        <div class="mq-item">
+          <span>UI/UX Design</span>
+          <div class="mq-dot"></div>
+        </div>
+        <div class="mq-item">
+          <span>Digital Marketing</span>
+          <div class="mq-dot"></div>
+        </div>
+        <div class="mq-item">
+          <span>IT Consulting</span>
+          <div class="mq-dot"></div>
+        </div>
+        <div class="mq-item">
+          <span>Cybersecurity</span>
+          <div class="mq-dot"></div>
+        </div>
+        <div class="mq-item">
+          <span>Data Analytics</span>
+          <div class="mq-dot"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════
+     ABOUT
+══════════════════════════════════ -->
+    <section id="about" class="sec">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-5 rvl">
+            <div class="img-wrap">
+              <div class="inner">
+                <img
+                  src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=800&q=85"
+                  alt="JSONTECH Team"
+                />
+              </div>
+              <div class="yr-pill">
+                <div class="n">8+</div>
+                <div class="l">Years of Innovation</div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-7 rvr">
+            <div class="tag">Who We Are</div>
+            <h2 class="h2">Powering Bahrain's <span>Digital Future</span></h2>
+            <p class="lead mb-4">
+              JSONTECH is a premier technology solutions company based in
+              Manama, Bahrain. We transform complex business challenges into
+              elegant digital solutions that deliver measurable impact for
+              organizations across the GCC region and beyond.
+            </p>
+            <p class="lead" style="margin-bottom: 36px">
+              Our certified engineers, designers, and strategists bring
+              international expertise with deep regional understanding — every
+              solution built to perform at global scale.
+            </p>
+            <div class="row g-3">
+              <div class="col-md-6">
+                <div class="fc">
+                  <div class="fc-i"><i class="bi bi-patch-check-fill"></i></div>
+                  <div>
+                    <h5>Certified Expertise</h5>
+                    <p>
+                      ISO-aligned processes with internationally certified
+                      specialists across all technology domains.
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="fc">
+                  <div class="fc-i">
+                    <i class="bi bi-lightning-charge-fill"></i>
+                  </div>
+                  <div>
+                    <h5>Agile Delivery</h5>
+                    <p>
+                      Rapid, iterative cycles ensuring on-time, adaptive,
+                      quality outcomes every time.
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="fc">
+                  <div class="fc-i"><i class="bi bi-shield-check"></i></div>
+                  <div>
+                    <h5>Enterprise Security</h5>
+                    <p>
+                      Military-grade standards protecting your data and digital
+                      infrastructure.
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="fc">
+                  <div class="fc-i"><i class="bi bi-headset"></i></div>
+                  <div>
+                    <h5>24/7 Support</h5>
+                    <p>
+                      Dedicated account managers and round-the-clock technical
+                      assistance.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════
+     SERVICES — BLUE IMAGE CAROUSEL
+══════════════════════════════════ -->
+    <section id="services" class="sec">
+      <div class="container">
+        <div class="row justify-content-between align-items-end mb-4">
+          <div class="col-lg-6 rv">
+            <div class="tag">What We Do</div>
+            <h2 class="h2">Services Built for <span>Modern Business</span></h2>
+          </div>
+          <div class="col-lg-5 rv">
+            <p class="lead">
+              Full-spectrum IT services engineered for performance, scalability,
+              and lasting business impact.
+            </p>
+          </div>
+        </div>
+
+        <div class="stabs rv" id="stabs">
+          <div class="stab on" data-s="0">
+            <i class="bi bi-code-slash"></i> Web Dev
+          </div>
+          <div class="stab" data-s="1">
+            <i class="bi bi-phone"></i> Mobile Apps
+          </div>
+          <div class="stab" data-s="2">
+            <i class="bi bi-cloud-arrow-up"></i> Cloud
+          </div>
+          <div class="stab" data-s="3">
+            <i class="bi bi-palette2"></i> UI/UX
+          </div>
+          <div class="stab" data-s="4">
+            <i class="bi bi-graph-up-arrow"></i> Marketing
+          </div>
+          <div class="stab" data-s="5">
+            <i class="bi bi-diagram-3"></i> Consulting
+          </div>
+        </div>
+
+        <div class="rv">
+          <div class="srv-outer">
+            <div class="srv-track" id="srvTrack">
+              <div class="sc">
+                <img
+                  src="https://images.unsplash.com/photo-1547658719-da2b51169166?w=1400&q=85"
+                  alt="Web Dev"
+                />
+                <div class="sc-body">
+                  <div>
+                    <div class="sc-num">01</div>
+                    <div class="sc-icon"><i class="bi bi-code-slash"></i></div>
+                    <h3>Web <span>Development</span></h3>
+                    <p>
+                      Custom, high-performance web platforms built with React,
+                      Next.js, and Laravel — optimized for speed, security, and
+                      conversion.
+                    </p>
+                    <div class="chips">
+                      <span class="chip">React</span
+                      ><span class="chip">Next.js</span
+                      ><span class="chip">Laravel</span
+                      ><span class="chip">Node.js</span>
+                    </div>
+                    <a href="#cta" class="btn-p"
+                      >Start Project <i class="bi bi-arrow-right"></i
+                    ></a>
+                  </div>
+                </div>
+              </div>
+
+              <div class="sc">
+                <img
+                  src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=1400&q=85"
+                  alt="Mobile"
+                />
+                <div class="sc-body">
+                  <div>
+                    <div class="sc-num">02</div>
+                    <div class="sc-icon"><i class="bi bi-phone"></i></div>
+                    <h3>Mobile <span>Applications</span></h3>
+                    <p>
+                      Native and cross-platform apps for iOS and Android
+                      delivering exceptional user experiences with robust
+                      backend integrations.
+                    </p>
+                    <div class="chips">
+                      <span class="chip">Flutter</span
+                      ><span class="chip">React Native</span
+                      ><span class="chip">Swift</span
+                      ><span class="chip">Kotlin</span>
+                    </div>
+                    <a href="#cta" class="btn-p"
+                      >Start Project <i class="bi bi-arrow-right"></i
+                    ></a>
+                  </div>
+                </div>
+              </div>
+
+              <div class="sc">
+                <img
+                  src="https://images.unsplash.com/photo-1544197150-b99a580bb7a8?w=1400&q=85"
+                  alt="Cloud"
+                />
+                <div class="sc-body">
+                  <div>
+                    <div class="sc-num">03</div>
+                    <div class="sc-icon">
+                      <i class="bi bi-cloud-arrow-up"></i>
+                    </div>
+                    <h3>Cloud <span>Solutions</span></h3>
+                    <p>
+                      Enterprise cloud architecture, migration, and managed
+                      services on AWS, Azure, GCP — built for resilience and
+                      infinite scale.
+                    </p>
+                    <div class="chips">
+                      <span class="chip">AWS</span
+                      ><span class="chip">Azure</span
+                      ><span class="chip">GCP</span
+                      ><span class="chip">DevOps</span>
+                    </div>
+                    <a href="#cta" class="btn-p"
+                      >Start Project <i class="bi bi-arrow-right"></i
+                    ></a>
+                  </div>
+                </div>
+              </div>
+
+              <div class="sc">
+                <img
+                  src="https://images.unsplash.com/photo-1561070791-2526d30994b5?w=1400&q=85"
+                  alt="Design"
+                />
+                <div class="sc-body">
+                  <div>
+                    <div class="sc-num">04</div>
+                    <div class="sc-icon"><i class="bi bi-palette2"></i></div>
+                    <h3>UI/UX <span>Design</span></h3>
+                    <p>
+                      Human-centered design systems balancing aesthetic
+                      excellence with intuitive usability — experiences users
+                      love and remember.
+                    </p>
+                    <div class="chips">
+                      <span class="chip">Figma</span
+                      ><span class="chip">Prototyping</span
+                      ><span class="chip">Design Systems</span>
+                    </div>
+                    <a href="#cta" class="btn-p"
+                      >Start Project <i class="bi bi-arrow-right"></i
+                    ></a>
+                  </div>
+                </div>
+              </div>
+
+              <div class="sc">
+                <img
+                  src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1400&q=85"
+                  alt="Marketing"
+                />
+                <div class="sc-body">
+                  <div>
+                    <div class="sc-num">05</div>
+                    <div class="sc-icon">
+                      <i class="bi bi-graph-up-arrow"></i>
+                    </div>
+                    <h3>Digital <span>Marketing</span></h3>
+                    <p>
+                      Data-driven strategies — SEO, performance ads, content,
+                      and social media — engineered to grow your reach and
+                      revenue.
+                    </p>
+                    <div class="chips">
+                      <span class="chip">SEO</span
+                      ><span class="chip">Google Ads</span
+                      ><span class="chip">Social Media</span>
+                    </div>
+                    <a href="#cta" class="btn-p"
+                      >Start Project <i class="bi bi-arrow-right"></i
+                    ></a>
+                  </div>
+                </div>
+              </div>
+
+              <div class="sc">
+                <img
+                  src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=1400&q=85"
+                  alt="Consulting"
+                />
+                <div class="sc-body">
+                  <div>
+                    <div class="sc-num">06</div>
+                    <div class="sc-icon"><i class="bi bi-diagram-3"></i></div>
+                    <h3>IT <span>Consulting</span></h3>
+                    <p>
+                      Strategic technology advisory and digital transformation
+                      roadmaps to align IT investments with core business
+                      objectives.
+                    </p>
+                    <div class="chips">
+                      <span class="chip">Strategy</span
+                      ><span class="chip">Architecture</span
+                      ><span class="chip">Transformation</span>
+                    </div>
+                    <a href="#cta" class="btn-p"
+                      >Start Project <i class="bi bi-arrow-right"></i
+                    ></a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="ctrl-row">
+            <div style="display: flex; gap: 9px">
+              <button class="cbtn" id="sP">
+                <i class="bi bi-arrow-left"></i>
+              </button>
+              <button class="cbtn" id="sN">
+                <i class="bi bi-arrow-right"></i>
+              </button>
+            </div>
+            <div class="cdots" id="sDots">
+              <div class="cdot on"></div>
+              <div class="cdot"></div>
+              <div class="cdot"></div>
+              <div class="cdot"></div>
+              <div class="cdot"></div>
+              <div class="cdot"></div>
+            </div>
+            <span
+              style="
+                margin-left: auto;
+                font-family: 'Outfit', sans-serif;
+                font-size: 13px;
+                color: var(--t3);
+              "
+            >
+              <b style="color: var(--g)" id="sCur">01</b> / 06
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════
+     STATS
+══════════════════════════════════ -->
+    <section id="stats" class="sec-sm">
+      <div class="container position-relative">
+        <div class="row">
+          <div class="col-6 col-lg-3 st-box rv">
+            <div class="st-n"><span class="cnt" data-t="350">0</span>+</div>
+            <div class="st-bar"></div>
+            <div class="st-l">Projects Completed</div>
+          </div>
+          <div class="col-6 col-lg-3 st-box rv d1x">
+            <div class="st-n"><span class="cnt" data-t="180">0</span>+</div>
+            <div class="st-bar"></div>
+            <div class="st-l">Happy Clients</div>
+          </div>
+          <div class="col-6 col-lg-3 st-box rv d2x">
+            <div class="st-n"><span class="cnt" data-t="8">0</span>+</div>
+            <div class="st-bar"></div>
+            <div class="st-l">Years Experience</div>
+          </div>
+          <div class="col-6 col-lg-3 st-box rv d3x">
+            <div class="st-n"><span class="cnt" data-t="98">0</span>%</div>
+            <div class="st-bar"></div>
+            <div class="st-l">Client Satisfaction</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════
+     PORTFOLIO
+══════════════════════════════════ -->
+    <section id="portfolio" class="sec">
+      <div class="container">
+        <div class="row justify-content-between align-items-end mb-5">
+          <div class="col-lg-6 rv">
+            <div class="tag">Our Work</div>
+            <h2 class="h2">Featured <span>Projects</span></h2>
+          </div>
+          <div class="col-lg-4 rv text-lg-end">
+            <a href="#" class="btn-s" style="margin-top: 10px"
+              >All Projects <i class="bi bi-arrow-up-right"></i
+            ></a>
+          </div>
+        </div>
+        <div class="rv">
+          <div class="port-outer">
+            <div class="port-track" id="portTrack">
+              <div class="ps">
+                <img
+                  src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1400&q=85"
+                  alt="FinTrack"
+                />
+                <div class="port-info">
+                  <div>
+                    <div class="p-tag">Web Platform · Fintech</div>
+                    <div class="p-title">FinTrack — Banking Dashboard</div>
+                    <div class="p-desc">
+                      Enterprise-grade financial platform serving 50,000+ users
+                      across the GCC with real-time data visualization.
+                    </div>
+                  </div>
+                  <a href="#" class="p-btn"
+                    ><i class="bi bi-arrow-up-right"></i
+                  ></a>
+                </div>
+              </div>
+
+              <div class="ps">
+                <img
+                  src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=1400&q=85"
+                  alt="PaySwift"
+                />
+                <div class="port-info">
+                  <div>
+                    <div class="p-tag">Mobile Application · Payments</div>
+                    <div class="p-title">PaySwift — Digital Wallet</div>
+                    <div class="p-desc">
+                      Cross-platform wallet with biometric authentication and
+                      instant P2P transfers for Bahraini consumers.
+                    </div>
+                  </div>
+                  <a href="#" class="p-btn"
+                    ><i class="bi bi-arrow-up-right"></i
+                  ></a>
+                </div>
+              </div>
+
+              <div class="ps">
+                <img
+                  src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1400&q=85"
+                  alt="VisionAI"
+                />
+                <div class="port-info">
+                  <div>
+                    <div class="p-tag">Data & Analytics · AI</div>
+                    <div class="p-title">VisionAI — Analytics Suite</div>
+                    <div class="p-desc">
+                      AI-powered BI platform delivering predictive analytics and
+                      automated reporting for enterprise clients.
+                    </div>
+                  </div>
+                  <a href="#" class="p-btn"
+                    ><i class="bi bi-arrow-up-right"></i
+                  ></a>
+                </div>
+              </div>
+
+              <div class="ps">
+                <img
+                  src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=1400&q=85"
+                  alt="LuxeStore"
+                />
+                <div class="port-info">
+                  <div>
+                    <div class="p-tag">E-Commerce · Retail</div>
+                    <div class="p-title">LuxeStore — Premium Retail</div>
+                    <div class="p-desc">
+                      Bespoke luxury e-commerce with AR preview and multilingual
+                      support for regional markets.
+                    </div>
+                  </div>
+                  <a href="#" class="p-btn"
+                    ><i class="bi bi-arrow-up-right"></i
+                  ></a>
+                </div>
+              </div>
+
+              <div class="ps">
+                <img
+                  src="https://images.unsplash.com/photo-1518432031352-d6fc5c10da5a?w=1400&q=85"
+                  alt="CoreCloud"
+                />
+                <div class="port-info">
+                  <div>
+                    <div class="p-tag">Cloud Infrastructure · Enterprise</div>
+                    <div class="p-title">CoreCloud — Enterprise Migration</div>
+                    <div class="p-desc">
+                      Full-scale cloud migration — zero downtime, 60% cost
+                      reduction, enhanced compliance.
+                    </div>
+                  </div>
+                  <a href="#" class="p-btn"
+                    ><i class="bi bi-arrow-up-right"></i
+                  ></a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="port-ctrl">
+            <button class="cbtn" id="pP">
+              <i class="bi bi-arrow-left"></i>
+            </button>
+            <button class="cbtn" id="pN">
+              <i class="bi bi-arrow-right"></i>
+            </button>
+            <div class="cdots" id="pDots">
+              <div class="cdot on"></div>
+              <div class="cdot"></div>
+              <div class="cdot"></div>
+              <div class="cdot"></div>
+              <div class="cdot"></div>
+            </div>
+            <div class="pfrac"><b id="pCur">01</b> / 05</div>
+          </div>
+
+          <div class="pthumbs">
+            <div class="pthumb on">
+              <img
+                src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=300&q=70"
+              />
+            </div>
+            <div class="pthumb">
+              <img
+                src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=300&q=70"
+              />
+            </div>
+            <div class="pthumb">
+              <img
+                src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=300&q=70"
+              />
+            </div>
+            <div class="pthumb">
+              <img
+                src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=300&q=70"
+              />
+            </div>
+            <div class="pthumb">
+              <img
+                src="https://images.unsplash.com/photo-1518432031352-d6fc5c10da5a?w=300&q=70"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════
+     TESTIMONIALS
+══════════════════════════════════ -->
+    <section id="testimonials" class="sec">
+      <div class="container">
+        <div class="row justify-content-between align-items-end mb-5">
+          <div class="col-lg-6 rv">
+            <div class="tag">Client Voices</div>
+            <h2 class="h2">Trusted by <span>Leaders</span></h2>
+          </div>
+          <div class="col-lg-5 rv">
+            <p class="lead">
+              Hear from executives whose businesses were transformed by
+              JSONTECH's solutions across the GCC region.
+            </p>
+          </div>
+        </div>
+        <div class="rv">
+          <div class="tov">
+            <div class="ttrack" id="tTrack">
+              <div class="tc">
+                <div class="tq">"</div>
+                <div class="ts">★★★★★</div>
+                <p class="tt">
+                  JSONTECH delivered a world-class banking platform that
+                  transformed how our customers interact with their finances.
+                  Their technical precision is unmatched in the region.
+                </p>
+                <div class="ta">
+                  <div class="tav">AK</div>
+                  <div>
+                    <div class="tn">Ahmed Al-Khalifa</div>
+                    <div class="tr">CEO, Gulf Finance Group — Bahrain</div>
+                  </div>
+                </div>
+              </div>
+              <div class="tc">
+                <div class="tq">"</div>
+                <div class="ts">★★★★★</div>
+                <p class="tt">
+                  From strategy to launch, JSONTECH demonstrated exceptional
+                  professionalism. Our new e-commerce platform drove a 240%
+                  increase in online revenue within the first quarter.
+                </p>
+                <div class="ta">
+                  <div class="tav">SM</div>
+                  <div>
+                    <div class="tn">Sara Al-Mansouri</div>
+                    <div class="tr">Director of Digital, RetailHub — UAE</div>
+                  </div>
+                </div>
+              </div>
+              <div class="tc">
+                <div class="tq">"</div>
+                <div class="ts">★★★★★</div>
+                <p class="tt">
+                  The cloud migration was flawless — zero downtime, 60% cost
+                  reduction. JSONTECH is now our exclusive technology partner
+                  for all future initiatives.
+                </p>
+                <div class="ta">
+                  <div class="tav">KR</div>
+                  <div>
+                    <div class="tn">Khalid Al-Rashidi</div>
+                    <div class="tr">CTO, Meridian Logistics — Saudi Arabia</div>
+                  </div>
+                </div>
+              </div>
+              <div class="tc">
+                <div class="tq">"</div>
+                <div class="ts">★★★★★</div>
+                <p class="tt">
+                  Our mobile app hit 50,000+ users within 6 months of launch.
+                  JSONTECH understood our vision and delivered with incredible
+                  speed and quality.
+                </p>
+                <div class="ta">
+                  <div class="tav">NA</div>
+                  <div>
+                    <div class="tn">Noor Al-Ansari</div>
+                    <div class="tr">Founder, HealthFirst App — Bahrain</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div style="display: flex; gap: 9px; margin-top: 32px">
+            <button class="cbtn" id="tP">
+              <i class="bi bi-arrow-left"></i>
+            </button>
+            <button class="cbtn" id="tN">
+              <i class="bi bi-arrow-right"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════
+     CTA
+══════════════════════════════════ -->
+    <section id="cta">
+      <div class="container">
+        <div class="cta-box rv">
+          <div class="tag" style="justify-content: center">
+            Let's Build Together
+          </div>
+          <h2 class="cta-h">
+            Ready to Transform Your<br /><span>Digital Presence?</span>
+          </h2>
+          <p class="cta-p">
+            Tell us about your project. Our team in Manama, Bahrain is ready to
+            craft the perfect technology solution — from concept to launch and
+            beyond.
+          </p>
+          <div class="d-flex gap-3 justify-content-center flex-wrap">
+            <a href="mailto:info@jsontechs.com" class="btn-p"
+              >Start Your Project <i class="bi bi-arrow-right"></i
+            ></a>
+            <a href="tel:+97333546555" class="btn-s"
+              ><i class="bi bi-telephone"></i> +973 33 546 555</a
+            >
+          </div>
+          <p class="cta-note">
+            Or email us at
+            <a href="mailto:info@jsontechs.com">info@jsontechs.com</a> — we
+            respond within 24 hours.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════
+     FOOTER
+══════════════════════════════════ -->
+    <footer>
+      <div class="container">
+        <div class="row g-5">
+          <div class="col-lg-4 col-md-6">
+            <a class="logo" href="#">
+              <img src="logo2-removebg-preview.png" alt=""
+            /></a>
+            <p class="f-desc">
+              JSONTECH is Bahrain's premier IT solutions partner, delivering
+              transformative digital experiences for ambitious organizations
+              across the GCC and beyond since 2016.
+            </p>
+            <div class="fsoc">
+              <a href="#" class="fsl"><i class="bi bi-linkedin"></i></a>
+              <a href="#" class="fsl"><i class="bi bi-twitter-x"></i></a>
+              <a href="#" class="fsl"><i class="bi bi-instagram"></i></a>
+              <a href="#" class="fsl"><i class="bi bi-facebook"></i></a>
+            </div>
+          </div>
+          <div class="col-lg-2 col-md-6">
+            <div class="fh">Company</div>
+            <ul class="fl">
+              <li><a href="#about">About Us</a></li>
+              <li><a href="#services">Services</a></li>
+              <li><a href="#portfolio">Portfolio</a></li>
+              <li><a href="#">Careers</a></li>
+              <li><a href="#">Blog</a></li>
+              <li><a href="#">Privacy Policy</a></li>
+            </ul>
+          </div>
+          <div class="col-lg-3 col-md-6">
+            <div class="fh">Services</div>
+            <ul class="fl">
+              <li><a href="#">Web Development</a></li>
+              <li><a href="#">Mobile Applications</a></li>
+              <li><a href="#">Cloud Solutions</a></li>
+              <li><a href="#">UI/UX Design</a></li>
+              <li><a href="#">Digital Marketing</a></li>
+              <li><a href="#">IT Consulting</a></li>
+            </ul>
+          </div>
+          <div class="col-lg-3 col-md-6">
+            <div class="fh">Contact</div>
+            <div class="fcr">
+              <div class="fci"><i class="bi bi-geo-alt"></i></div>
+              <p>Manama, Kingdom of Bahrain<br />GCC Region</p>
+            </div>
+            <div class="fcr">
+              <div class="fci"><i class="bi bi-envelope"></i></div>
+              <p><a href="mailto:info@jsontechs.com">info@jsontechs.com</a></p>
+            </div>
+            <div class="fcr">
+              <div class="fci"><i class="bi bi-telephone"></i></div>
+              <p><a href="tel:+97333546555">+973 33 546 555</a></p>
+            </div>
+            <div class="fcr">
+              <div class="fci"><i class="bi bi-clock"></i></div>
+              <p>Sun – Thu: 9:00 AM – 6:00 PM AST</p>
+            </div>
+          </div>
+        </div>
+        <div class="fbot">
+          <p>
+            &copy; 2024 <span>JSONTECH</span>. All rights reserved. Crafted with
+            precision in Bahrain.
+          </p>
+          <p>Powered by <span>JSONTECH</span> Digital Excellence</p>
+        </div>
+      </div>
+    </footer>
+
+    <button id="btt" onclick="scrollTo({top:0,behavior:'smooth'})">
+      <i class="bi bi-arrow-up"></i>
+    </button>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      /* ── CURSOR ── */
+      const dot = document.getElementById("dot"),
+        ring = document.getElementById("ring");
+      document.addEventListener("mousemove", (e) => {
+        dot.style.left = e.clientX + "px";
+        dot.style.top = e.clientY + "px";
+        ring.style.left = e.clientX + "px";
+        ring.style.top = e.clientY + "px";
+      });
+      document
+        .querySelectorAll("a,button,.stab,.pthumb,.cbtn")
+        .forEach((el) => {
+          el.addEventListener("mouseenter", () => {
+            dot.style.transform = "translate(-50%,-50%) scale(2.2)";
+            ring.style.opacity = ".8";
+          });
+          el.addEventListener("mouseleave", () => {
+            dot.style.transform = "translate(-50%,-50%) scale(1)";
+            ring.style.opacity = ".4";
+          });
+        });
+
+      /* ── NAVBAR ── */
+      const navEl = document.getElementById("nav");
+      window.addEventListener("scroll", () => {
+        navEl.classList.toggle("stuck", scrollY > 55);
+        document.getElementById("btt").classList.toggle("show", scrollY > 380);
+      });
+      const burg = document.getElementById("burg"),
+        mobNav = document.getElementById("mobNav");
+      burg.onclick = () => {
+        burg.classList.toggle("open");
+        mobNav.classList.toggle("open");
+      };
+      mobNav.querySelectorAll("a").forEach(
+        (a) =>
+          (a.onclick = () => {
+            burg.classList.remove("open");
+            mobNav.classList.remove("open");
+          })
+      );
+
+      /* ── HERO CAROUSEL ── */
+      const hSlides = document.querySelectorAll(".hs");
+      const hDots = document.querySelectorAll(".hdot");
+      const fuEls = document.querySelectorAll(".fade-up");
+      const hData = [
+        {
+          eye: "Premium IT Solutions — Manama, Bahrain",
+          t: 'We Build <span class="gc">Digital</span><br/><span class="go">Excellence</span><br/>That Drives Results.',
+          p: "JSONTECH delivers cutting-edge technology solutions crafted for ambitious businesses across Bahrain and the GCC region.",
+        },
+        {
+          eye: "Expert Developers — World-Class Team",
+          t: 'Your Vision.<br/>Our <span class="gc">Code.</span> <span class="go">Delivered.</span>',
+          p: "A team of passionate developers and engineers committed to building the digital products your business deserves.",
+        },
+        {
+          eye: "Collaborative IT Team — Bahrain",
+          t: 'We Work <span class="gc">Together</span><br/>To Build <span class="go">Better.</span>',
+          p: "From strategy workshops to agile sprints — our collaborative team culture ensures every project is a success.",
+        },
+        {
+          eye: "Modern Development — Latest Technology",
+          t: 'Code That <span class="gc">Shapes</span><br/>Tomorrow\'s <span class="go">World.</span>',
+          p: "Using the latest frameworks and tools, we craft digital experiences that are fast, secure, and beautifully designed.",
+        },
+      ];
+      let hI = 0,
+        hp = 0,
+        hInt;
+      const hBar = document.getElementById("hBar");
+      function goH(i) {
+        hSlides[hI].classList.remove("on");
+        hDots[hI].classList.remove("on");
+        hI = i;
+        hSlides[hI].classList.add("on");
+        hDots[hI].classList.add("on");
+        document.getElementById("hNum").textContent = String(hI + 1).padStart(
+          2,
+          "0"
+        );
+        fuEls.forEach((e) => e.classList.remove("show"));
+        setTimeout(() => {
+          document.getElementById("hEye").textContent = hData[hI].eye;
+          document.getElementById("hTitle").innerHTML = hData[hI].t;
+          document.getElementById("hSub").textContent = hData[hI].p;
+          fuEls.forEach((e) => e.classList.add("show"));
+        }, 90);
+        hp = 0;
+        hBar.style.width = "0%";
+        clearInterval(hInt);
+        hInt = setInterval(() => {
+          hp += 100 / 50;
+          hBar.style.width = Math.min(hp, 100) + "%";
+          if (hp >= 100) goH((hI + 1) % 4);
+        }, 100);
+      }
+      document.getElementById("hNext").onclick = () => goH((hI + 1) % 4);
+      document.getElementById("hPrev").onclick = () => goH((hI - 1 + 4) % 4);
+      hDots.forEach((d) =>
+        d.addEventListener("click", () => goH(+d.dataset.i))
+      );
+      setTimeout(() => {
+        fuEls.forEach((e) => e.classList.add("show"));
+        goH(0);
+      }, 180);
+
+      /* ── SERVICES ── */
+      let sI = 0;
+      const srvTrk = document.getElementById("srvTrack");
+      const sDots = document.querySelectorAll("#sDots .cdot");
+      const stabs = document.querySelectorAll(".stab");
+      function goS(i) {
+        sI = (i + 6) % 6;
+        srvTrk.style.transform = `translateX(-${sI * 100}%)`;
+        sDots.forEach((d, j) => d.classList.toggle("on", j === sI));
+        stabs.forEach((t, j) => t.classList.toggle("on", j === sI));
+        document.getElementById("sCur").textContent = String(sI + 1).padStart(
+          2,
+          "0"
+        );
+      }
+      document.getElementById("sN").onclick = () => goS(sI + 1);
+      document.getElementById("sP").onclick = () => goS(sI - 1);
+      stabs.forEach((t) =>
+        t.addEventListener("click", () => goS(+t.dataset.s))
+      );
+      sDots.forEach((d, i) => d.addEventListener("click", () => goS(i)));
+      setInterval(() => goS(sI + 1), 5000);
+
+      /* ── PORTFOLIO ── */
+      let pI = 0;
+      const portTrk = document.getElementById("portTrack");
+      const pDots = document.querySelectorAll("#pDots .cdot");
+      const pThumbs = document.querySelectorAll(".pthumb");
+      function goP(i) {
+        pI = (i + 5) % 5;
+        portTrk.style.transform = `translateX(-${pI * 100}%)`;
+        pDots.forEach((d, j) => d.classList.toggle("on", j === pI));
+        pThumbs.forEach((t, j) => t.classList.toggle("on", j === pI));
+        document.getElementById("pCur").textContent = String(pI + 1).padStart(
+          2,
+          "0"
+        );
+      }
+      document.getElementById("pN").onclick = () => goP(pI + 1);
+      document.getElementById("pP").onclick = () => goP(pI - 1);
+      pDots.forEach((d, i) => d.addEventListener("click", () => goP(i)));
+      pThumbs.forEach((t, i) => t.addEventListener("click", () => goP(i)));
+
+      /* ── TESTIMONIALS ── */
+      let tI = 0;
+      const tTrk = document.getElementById("tTrack");
+      function tV() {
+        return innerWidth < 768 ? 1 : innerWidth < 992 ? 2 : 3;
+      }
+      function updT() {
+        tTrk.style.transform = `translateX(-${
+          tI * (tTrk.parentElement.offsetWidth / tV())
+        }px)`;
+      }
+      document.getElementById("tN").onclick = () => {
+        if (tI < 4 - tV()) {
+          tI++;
+          updT();
+        }
+      };
+      document.getElementById("tP").onclick = () => {
+        if (tI > 0) {
+          tI--;
+          updT();
+        }
+      };
+      window.addEventListener("resize", updT);
+
+      /* ── SCROLL REVEAL ── */
+      const ro = new IntersectionObserver(
+        (es) => {
+          es.forEach((e) => {
+            if (e.isIntersecting) {
+              e.target.classList.add("in");
+              ro.unobserve(e.target);
+            }
+          });
+        },
+        { threshold: 0.1 }
+      );
+      document
+        .querySelectorAll(".rv,.rvl,.rvr")
+        .forEach((el) => ro.observe(el));
+
+      /* ── COUNTERS ── */
+      function doCount(el) {
+        const t = +el.dataset.t,
+          step = t / 110;
+        let c = 0;
+        const iv = setInterval(() => {
+          c += step;
+          if (c >= t) {
+            el.textContent = t;
+            clearInterval(iv);
+          } else el.textContent = Math.floor(c);
+        }, 16);
+      }
+      const co = new IntersectionObserver(
+        (es) => {
+          if (es[0].isIntersecting) {
+            document.querySelectorAll(".cnt").forEach(doCount);
+            co.disconnect();
+          }
+        },
+        { threshold: 0.3 }
+      );
+      co.observe(document.getElementById("stats"));
+    </script>
+  </body>
+</html>
